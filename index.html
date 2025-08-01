@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Te quiero 💘</title>
+  <link href="https://fonts.googleapis.com/css2?family=Yellowtail&display=swap" rel="stylesheet">
+
+  <div id="meteoritos-container"></div>
+  <style>
+    html, body {
+      overflow: hidden;
+      height: 100%;
+      width: 100%;
+      position: fixed;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: url('img/Fondo.jpg') center/cover no-repeat;
+      font-family: 'Segoe UI', sans-serif;
+      perspective: 1000px;
+      position: relative;
+      color: white;
+    }
+
+    h1 {
+      font-size: 3em;
+      animation: acercarse 6s ease-in-out forwards;
+      opacity: 0;
+      z-index: 2;
+    }
+
+    @keyframes acercarse {
+      0% { transform: scale(0.5) translateY(100px); opacity: 0; }
+      100% { transform: scale(1.2) translateY(0); opacity: 1; }
+    }
+
+    .imagen {
+      width: 200px;
+      border-radius: 15px;
+      margin-top: 20px;
+      animation: aparecer 3s ease-out forwards;
+      opacity: 0;
+      z-index: 2;
+    }
+
+    @keyframes aparecer {
+      to { opacity: 1; }
+    }
+
+    .mensaje {
+      font-family: 'Yellowtail', cursive;
+      position: absolute;
+      font-size: 2.5em;
+      font-weight: bold;
+      pointer-events: none;
+      transform-style: preserve-3d;
+      animation: volar 3s linear forwards, cambiarColor 2s linear infinite;
+    }
+
+    @keyframes volar {
+      0% {
+        transform: translateZ(-600px) translateY(0) scale(0.2);
+        opacity: 0.1;
+      }
+      50% { opacity: 1; }
+      100% {
+        transform: translateZ(800px) translateY(-200px) scale(2);
+        opacity: 0;
+      }
+    }
+
+    @keyframes cambiarColor {
+      0% { color: white; }
+      33% { color: pink; }
+      66% { color: red; }
+      100% { color: white; }
+    }
+
+    /* Meteoritos */
+    .meteorito {
+      position: absolute;
+      width: 8px;
+      height: 250px;
+      background: linear-gradient(to bottom right, white, transparent);
+      opacity: 0.8;
+      transform: rotate(135deg);
+      animation: caer 2s linear forwards;
+      z-index: 0;
+    }
+
+    @keyframes caer {
+      0% {
+        transform: translate(0, 0) rotate(135deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(700px, 100vh) rotate(135deg);
+        opacity: 0;
+      }
+    }
+
+    /* Fotos flotantes */
+    .foto-flotante {
+      position: absolute;
+      width: 100px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 20%;
+      pointer-events: none;
+      animation: volarFoto 4s linear forwards;
+      z-index: 1;
+    }
+
+    @keyframes volarFoto {
+      0% {
+        transform: translateZ(-600px) translateY(0) scale(0.2);
+        opacity: 0.1;
+      }
+      50% { opacity: 1; }
+      100% {
+        transform: translateZ(800px) translateY(-200px) scale(2);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<script>
+  const frases = [
+    "Te quiero", "Eres mi todo", "💖", "Mi amor", "Te amo",
+    "Contigo siempre", "💕", "Nunca olvides ", "Mi mitad","Mi media naranja","Mi alma gemela",
+    "Te adoro", "Quédate conmigo", "A Y S ∞"
+  ];
+
+  const fotos = [
+    "img/foto1.jpg",
+    "img/foto2.jpg",
+    "img/foto3.jpg",
+    "img/foto4.jpg",
+    "img/foto5.jpg",
+    "img/foto6.jpg",
+    "img/foto7.jpg",
+    "img/foto8.jpg",
+    "img/foto9.jpg",
+    "img/foto10.jpg",
+    "img/foto11.jpg",
+    "img/foto12.jpg"
+  ];
+
+  function lanzarMensaje() {
+    const span = document.createElement("span");
+    span.classList.add("mensaje");
+    span.innerText = frases[Math.floor(Math.random() * frases.length)];
+    span.style.left = Math.random() * 90 + "%";
+    span.style.top = Math.random() * 80 + "%";
+    span.style.animationDuration = (Math.random() * 1 + 1.5) + "s";
+    document.body.appendChild(span);
+    setTimeout(() => span.remove(), 4000);
+  }
+
+  setInterval(lanzarMensaje, 150);
+
+  function lanzarMeteorito() {
+    const meteorito = document.createElement("div");
+    meteorito.classList.add("meteorito");
+    meteorito.style.top = Math.random() * 200 + "px";
+    meteorito.style.left = Math.random() * window.innerWidth / 4 + "px";
+    meteorito.style.animationDuration = (Math.random() * 1 + 1) + "s";
+    document.body.appendChild(meteorito);
+    setTimeout(() => meteorito.remove(), 2000);
+  }
+
+  setInterval(lanzarMeteorito, 300);
+
+  function lanzarFoto() {
+    const img = document.createElement("img");
+    img.classList.add("foto-flotante");
+    img.src = fotos[Math.floor(Math.random() * fotos.length)];
+    img.style.left = Math.random() * 90 + "%";
+    img.style.top = Math.random() * 80 + "%";
+    img.style.animationDuration = (Math.random() * 1 + 2) + "s";
+    document.body.appendChild(img);
+    setTimeout(() => img.remove(), 4000);
+  }
+
+  setInterval(lanzarFoto, 1000);
+
+  window.scrollTo(0, 0); // fuerza que inicie arriba
+</script>
+
+</body>
+</html>
